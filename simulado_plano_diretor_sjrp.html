@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Simulado VUNESP – Plano Diretor SJRP</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 { font-size: 2.2em; }
+header p { opacity: 0.9; margin-top: 8px; }
+
+.exam-info {
+    background: #f8f9fa;
+    padding: 15px 30px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.questions-container { padding: 30px; }
+
+.question {
+    background: #f8f9fa;
+    border-left: 6px solid #3498db;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+.question-title {
+    font-size: 1.1em;
+    color: #2c3e50;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.question-text {
+    font-size: 1.05em;
+    margin-bottom: 15px;
+}
+
+.options label {
+    margin-right: 25px;
+    cursor: pointer;
+}
+
+button {
+    padding: 10px 25px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: 0.3s;
+}
+
+.verify-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    margin-top: 10px;
+}
+
+.final-btn {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    display: block;
+    margin: 30px auto;
+    font-size: 1.1em;
+    padding: 15px 40px;
+}
+
+.correct { color: #27ae60; font-weight: bold; }
+.incorrect { color: #e74c3c; font-weight: bold; }
+
+#final {
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: bold;
+    margin-bottom: 30px;
+    color: #2c3e50;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Simulado – Plano Diretor de SJRP</h1>
+    <p>Nível Superior • Estilo VUNESP • Certo ou Errado</p>
+</header>
+
+<div class="exam-info">
+    <strong>Instruções:</strong> Assinale C (Certo) ou E (Errado). Clique em “Verificar” para conferir o item.
+</div>
+
+<div class="questions-container" id="quiz"></div>
+
+<button class="final-btn" onclick="finalResult()">📊 Ver Resultado Geral</button>
+<div id="final"></div>
+
+</div>
+
+<script>
+let questions = [
+["O Plano Diretor é o instrumento básico da política de desenvolvimento e expansão urbana do Município.", "C", "O art. 1º define o Plano Diretor como instrumento básico da política urbana."],
+["O Plano Diretor se aplica apenas aos agentes públicos.", "E", "Aplica-se também aos agentes privados que atuam no território."],
+["A função social da cidade é princípio do Plano Diretor.", "C", "Expressamente previsto no art. 2º."],
+["A sustentabilidade urbana é objetivo do Plano Diretor.", "C", "Abrange dimensões econômica, social e ambiental."],
+["O Plano Diretor não se fundamenta no Estatuto da Cidade.", "E", "Fundamenta-se expressamente na Lei Federal nº 10.257/2001."],
+["A gestão da política urbana deve ser democrática.", "C", "Prevê participação da sociedade."],
+["O ordenamento territorial ocorre por planejamento contínuo.", "C", "Inclui políticas setoriais e controle do uso do solo."],
+["O macrozoneamento define diretrizes de ordenamento territorial.", "C", "Estabelece regras fundamentais."],
+["O Município possui apenas duas macrozonas.", "E", "A lei define cinco macrozonas."],
+["A Macrozona de Proteção Ambiental visa preservar mananciais.", "C", "Objetivo ambiental expresso."],
+
+["A Macrozona Urbana de Consolidação concentra comércio e serviços.", "C", "Característica prevista no art. 11."],
+["A Macrozona de Expansão Urbana possui vazios urbanos.", "C", "Característica expressa na lei."],
+["A Macrozona de Restrição à Ocupação permite adensamento intenso.", "E", "Há restrição devido a fatores ambientais."],
+["A Macrozona de Ocupação Controlada exige alta permeabilidade.", "C", "Busca baixa taxa de ocupação."],
+["O Plano Diretor ignora a zona rural.", "E", "Há políticas específicas para o território rural."],
+
+["As políticas setoriais devem ser compatíveis com o Plano Diretor.", "C", "Compatibilidade é exigida."],
+["O Plano Plurianual decorre do Plano Diretor.", "C", "Previsto no art. 19."],
+["A política de desenvolvimento econômico deve respeitar o meio ambiente.", "C", "Princípio expresso."],
+["O empreendedorismo é incentivado pelo Plano Diretor.", "C", "Há estímulo à atividade empresarial."],
+["O Plano Diretor não trata de inovação tecnológica.", "E", "Prevê Cidade Inteligente."],
+
+["O Sistema de Serviços Urbanos busca universalizar direitos sociais.", "C", "Objetivo do art. 22."],
+["Educação e saúde integram os serviços urbanos.", "C", "São componentes do sistema."],
+["A acessibilidade é princípio dos serviços urbanos.", "C", "Prevista expressamente."],
+["A política educacional municipal integra o Plano Diretor.", "C", "Há capítulo específico."],
+["A saúde é tratada como direito fundamental.", "C", "Conforme art. 33."],
+
+["A política de cultura visa promover identidade e memória.", "C", "Dimensão cultural é fundamental."],
+["O patrimônio cultural deve ser integrado ao ordenamento territorial.", "C", "Diretriz expressa."],
+["A assistência social integra o SUAS.", "C", "Sistema público não contributivo."],
+["A gratuidade é princípio da assistência social.", "C", "Prevista no art. 48."],
+["O controle social é diretriz do SUAS.", "C", "Participação popular prevista."],
+
+["A política de mobilidade prioriza transporte coletivo.", "C", "Prioridade expressa."],
+["Modos não motorizados são incentivados.", "C", "Diretriz do art. 54."],
+["A habitação de interesse social é objetivo do Plano Diretor.", "C", "Há capítulo próprio."],
+["A regularização fundiária integra a política habitacional.", "C", "Prevista na lei."],
+["O Município pode usar concessão de uso especial para moradia.", "C", "Instrumento previsto."],
+
+["A política ambiental integra o Plano Diretor.", "C", "Gestão ambiental é tratada."],
+["A drenagem urbana integra o ciclo urbano das águas.", "C", "Componente do sistema."],
+["O descarte irregular de resíduos deve ser fiscalizado.", "C", "Diretriz da política de resíduos."],
+["As áreas de preservação municipal protegem cursos d’água.", "C", "Finalidade ambiental."],
+["Parques lineares integram áreas de preservação.", "C", "Previsto no SAV-UC."],
+
+["Os corredores ecológicos promovem conectividade ambiental.", "C", "Objetivo expresso."],
+["A política rural integra o desenvolvimento municipal.", "C", "Prevista no Plano Diretor."],
+["A educação ambiental é transversal.", "C", "Diretriz expressa."],
+["O Plano Diretor trata apenas de área urbana.", "E", "Abrange áreas urbana e rural."],
+["A eficiência administrativa é objetivo do Plano Diretor.", "C", "Busca desburocratização e inovação."]
+];
+
+let score = 0;
+let checked = {};
+const quiz = document.getElementById("quiz");
+
+questions.forEach((q, i) => {
+    quiz.innerHTML += `
+    <div class="question">
+        <div class="question-title">Questão ${i+1}</div>
+        <div class="question-text">${q[0]}</div>
+        <div class="options">
+            <label><input type="radio" name="q${i}" value="C"> Certo</label>
+            <label><input type="radio" name="q${i}" value="E"> Errado</label>
+        </div>
+        <button class="verify-btn" onclick="checkQuestion(${i}, '${q[1]}', '${q[2]}')">Verificar</button>
+        <div id="r${i}"></div>
+    </div>`;
+});
+
+function checkQuestion(num, correct, explanation) {
+    const opts = document.getElementsByName("q"+num);
+    let answer = "";
+    for (let o of opts) if (o.checked) answer = o.value;
+    if (!answer) return;
+    if (!checked[num]) {
+        if (answer === correct) score++;
+        checked[num] = true;
+    }
+    document.getElementById("r"+num).innerHTML =
+        answer === correct
+        ? `<span class="correct">✔ Correto.</span> ${explanation}`
+        : `<span class="incorrect">✘ Errado.</span> ${explanation}`;
+}
+
+function finalResult() {
+    document.getElementById("final").innerHTML =
+        `Resultado final: ${score} / ${questions.length}`;
+}
+</script>
+
+</body>
+</html>
